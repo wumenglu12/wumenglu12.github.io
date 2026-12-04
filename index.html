@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menglu Wu</title>
+<meta name="description" content="Menglu Wu — physician-turned-bioengineer. Ph.D. student in Biomedical Engineering at Stony Brook University, working on bioadhesives and biomaterials for tissue repair.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Plus+Jakarta+Sans:wght@400;500;700&family=Noto+Serif+SC:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday personal site, warm and light, a scientist you would like to meet
+   IDEA an H&E-stained skin section: the slide every plastic surgeon and tissue engineer knows
+   PICTURE a wide cross-section of skin drawn live: microneedles, a bioadhesive patch sealing a wound, a keloid
+   COLOUR white ground, hematoxylin violet ink, eosin pink fields, coral accent
+   TYPE Fraunces display + Plus Jakarta Sans text
+   LAYOUT laptop: name left, intro and links right, the skin section full-bleed beneath; phone: stacked, section under name */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17121f);--ink:light-dark(#2b1d42,#f2eaf7);--soft:light-dark(#5e4f74,#c3b6d3);--pink:light-dark(#fbe1e8,#3a2236);--pink2:light-dark(#f4bccb,#6b3a58);--violet:light-dark(#5b3fa0,#b9a2f0);--coral:light-dark(#e8484f,#ff7a7f);--line:light-dark(#eadff0,#33283f);--card:light-dark(#fff,#1f1829)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--violet);text-underline-offset:3px}
+img{max-width:100%}
+h1,h2,h3{font-family:Fraunces,"Noto Serif SC","Songti SC",Georgia,serif;font-weight:650;line-height:1.08;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:18px}
+h3{font-size:21px;font-weight:500}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+nav .me{font-family:Fraunces,serif;font-weight:650;font-size:19px;color:var(--ink);text-decoration:none;margin-right:auto}
+nav a.l{color:var(--soft);text-decoration:none;font-weight:500;font-size:15px}
+nav a.l:hover{color:var(--violet)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid var(--violet);color:var(--violet);background:transparent;transition:background .15s,color .15s}
+.btn:hover{background:var(--violet);color:var(--bg)}
+.btn.solid{background:var(--violet);color:var(--bg)}
+.btn.solid:hover{background:var(--coral);border-color:var(--coral)}
+nav .btn{min-height:36px;padding:0 14px}
+.hero{background:var(--pink);padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.who{display:flex;gap:22px;align-items:center}
+.avatar{flex:none;width:clamp(96px,11vw,148px);aspect-ratio:1;border-radius:50%;background:var(--violet);color:var(--pink);display:grid;place-items:center;font:650 clamp(30px,3.4vw,44px)/1 Fraunces,serif;overflow:hidden;border:4px solid var(--bg)}
+.avatar{position:relative}.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero h1{font-size:clamp(46px,6.4vw,84px)}
+.hero .role{margin:8px 0 0;color:var(--soft);font-weight:500}
+.hero p.lead{font-size:clamp(17px,1.5vw,19px);margin:0 0 20px;max-width:34em}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.fig{position:relative;height:clamp(250px,26vw,330px);margin-top:clamp(28px,4vw,48px);margin-inline:calc(-1*max(5vw,16px))}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fig text{font:600 14px "Plus Jakarta Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--pink);stroke-width:5px;stroke-linejoin:round}
+.cap{font-size:13px;color:var(--soft);text-align:right;margin:8px 0 0}
+.about{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.about p{margin:0 0 14px;max-width:62ch}
+.facts{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.facts li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.facts b{color:var(--coral);font-weight:700}
+.research{background:var(--ink);color:var(--bg)}
+.research h2{color:var(--bg)}
+.research .intro{max-width:60ch;color:color-mix(in srgb,var(--bg) 78%,var(--ink));margin:0 0 28px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:color-mix(in srgb,var(--bg) 7%,var(--ink));border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card svg{width:100%;height:120px;display:block;border-radius:12px;background:var(--pink)}
+.card .when{font-size:13px;color:var(--pink2);font-weight:700}
+.card p{margin:0;color:color-mix(in srgb,var(--bg) 82%,var(--ink));font-size:15.5px}
+.card h3{color:var(--bg)}
+.pubs{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.pub{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:18px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.pub .yr{font:650 22px Fraunces,serif;color:var(--pink2)}
+.pub .t{font-weight:700;margin:0 0 4px}
+.pub .a{margin:0;color:var(--soft);font-size:14.5px}
+.pub .a b{color:var(--ink)}
+.pub .j{font-style:italic}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--pink);color:var(--violet);margin-left:6px;white-space:nowrap}
+.pub a.go{white-space:nowrap;font-weight:700;font-size:14px}
+.more{margin-top:18px}
+.journey{background:var(--pink)}
+.line{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;position:relative;margin-top:10px}
+.stop{position:relative;padding:34px 16px 0 0}
+.stop::before{content:"";position:absolute;top:9px;left:0;right:0;height:3px;background:var(--pink2)}
+.stop::after{content:"";position:absolute;top:2px;left:0;width:17px;height:17px;border-radius:50%;background:var(--bg);border:3px solid var(--violet)}
+.stop.now::after{background:var(--coral);border-color:var(--coral)}
+.stop .y{font:650 26px Fraunces,serif;display:block}
+.stop .w{font-weight:700;display:block;margin:2px 0 4px}
+.stop p{margin:0;color:var(--soft);font-size:14.5px}
+.prizes{list-style:none;margin:10px 0 0;padding:0}
+.prizes li{position:relative;padding-left:18px;font-size:14px;font-weight:700;color:var(--ink);margin-top:6px;line-height:1.4}
+.prizes li::before{content:"";position:absolute;left:0;top:.38em;width:10px;height:10px;border-radius:50%;background:var(--coral)}
+@media(max-width:1100px) and (min-width:761px){.line{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:28px}}
+.contact{background:var(--violet);color:var(--bg)}
+.contact h2{color:var(--bg)}
+.contact .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.contact a{color:var(--bg)}
+.contact .btn{border-color:var(--bg);color:var(--bg)}
+.contact .btn:hover,.contact .btn.solid{background:var(--bg);color:var(--violet)}
+.contact address{font-style:normal;line-height:1.7}
+footer{font-size:13px;color:var(--soft);text-align:center;padding:22px 16px}
+.lang{font:700 14px "Plus Jakarta Sans","PingFang SC","Microsoft YaHei",sans-serif;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.lang:hover{border-color:var(--violet);color:var(--violet)}
+.lang:focus-visible,.btn:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+:root[lang=zh-CN] h1,:root[lang=zh-CN] h2,:root[lang=zh-CN] h3{line-height:1.3;letter-spacing:0}
+:root[lang=zh-CN] .pub .t{letter-spacing:0}
+h1 .alt{display:block;font:500 clamp(16px,1.6vw,20px)/1.3 "Plus Jakarta Sans",sans-serif;letter-spacing:0;color:var(--soft);margin-top:6px}
+[hidden]{display:none!important}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}.card{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:8px 20px}.card svg{grid-row:span 3;height:100%;min-height:120px}}
+@media(max-width:760px){.hero .top,.about,.contact .grid{grid-template-columns:minmax(0,1fr)}.line{grid-template-columns:minmax(0,1fr)}.stop{padding:0 0 22px 34px}.stop::before{top:0;bottom:0;left:7px;right:auto;width:3px;height:auto}.stop::after{top:4px}nav a.l{display:none}}
+@media(max-width:600px){.pub{grid-template-columns:minmax(0,1fr)}.pub .yr{font-size:18px}.card{grid-template-columns:minmax(0,1fr)}.card svg{grid-row:auto;height:110px}.who{gap:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fig *{animation:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="me" href="#top" data-i18n="nm.nav">Menglu Wu</a>
+  <a data-i18n="nav.about" class="l" href="#about">About</a><a data-i18n="nav.research" class="l" href="#research">Research</a><a data-i18n="nav.papers" class="l" href="#papers">Papers</a><a data-i18n="nav.journey" class="l" href="#journey">Journey</a><a data-i18n="nav.contact" class="l" href="#contact">Contact</a>
+  <button class="lang" id="lang" type="button" aria-label="切换到中文">中文</button>
+  <a data-i18n="nav.cv" class="btn solid" href="Menglu_Wu_CV.pdf" target="_blank" rel="noopener">CV</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div class="top">
+    <div>
+      <div class="who">
+        <!-- photo.jpg: her photo from the Zhu Lab website; the monogram shows only if it is missing. -->
+        <div class="avatar"><img src="photo.jpg" alt="Menglu Wu" onerror="this.remove()"><span>MW</span></div>
+        <div><h1 data-i18n="nm.h1">Menglu Wu</h1><p data-i18n="hero.role" class="role">Physician · Ph.D. student in Biomedical Engineering, Stony Brook University</p></div>
+      </div>
+    </div>
+    <div>
+      <p data-i18n="hero.lead" class="lead">I trained as a doctor in plastic surgery, where I spent years treating wounds and scars. Now I build the materials that help tissue heal itself.</p>
+      <div class="links">
+        <a data-i18n="hero.cv" class="btn solid" href="Menglu_Wu_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=C8WRCs4AAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+        <a class="btn" data-linkedin href="#" target="_blank" rel="noopener" hidden>LinkedIn</a>
+        <a data-i18n="hero.email" class="btn" href="mailto:menglu.wu@stonybrook.edu">Email</a>
+      </div>
+    </div>
+  </div>
+  <div class="fig" id="skin" role="img" aria-label="Illustrated cross-section of skin showing a microneedle patch, a wound sealed by a bioadhesive patch, and a raised keloid scar"></div>
+</div></header>
+
+<section class="band" id="about"><div class="wrap about">
+  <div>
+    <h2 data-i18n="a.h">From the clinic to the lab bench</h2>
+    <p data-i18n="a.p1">I studied clinical medicine at Xi’an Jiaotong University and stayed on for a master’s degree in plastic surgery, training as a resident at the First Affiliated Hospital. Seeing chronic wounds that would not close and keloid scars that kept growing pushed me toward research: why does healing go wrong, and what could we put on the skin to fix it?</p>
+    <p data-i18n="a.p2">Today I am a Ph.D. student in the <a href="https://www.donghuizhu.com/" target="_blank" rel="noopener">Zhu Lab</a> at Stony Brook University’s Department of Biomedical Engineering, advised by Prof. Donghui Zhu. I work on bioadhesives and biomaterials for tissue repair, and I like bringing a clinician’s questions into engineering.</p>
+  </div>
+  <ul class="facts">
+    <li><b data-i18n="f.1k">Now</b><span data-i18n="f.1v">Ph.D. student and research assistant, Biomedical Engineering, Stony Brook University</span></li>
+    <li><b data-i18n="f.6k">Teaching</b><span data-i18n="f.6v">Teaching assistant for BME 100: Introduction to Biomedical Engineering</span></li>
+    <li><b data-i18n="f.2k">Before</b><span data-i18n="f.2v">Resident physician and M.S. in Plastic Surgery, Xi’an Jiaotong University</span></li>
+    <li><b data-i18n="f.3k">Degree</b><span data-i18n="f.3v">MBBS in Clinical Medicine (equivalent to M.D.), XJTU</span></li>
+    <li><b data-i18n="f.4k">Certified</b><span data-i18n="f.4v">Licensed physician (P. R. China); standardized residency training certificate in plastic surgery</span></li>
+  </ul>
+</div></section>
+
+<section class="band research" id="research"><div class="wrap">
+  <h2 data-i18n="r.h">What I work on</h2>
+  <p data-i18n="r.intro" class="intro">All of my projects come back to one question: how do we help damaged tissue heal well? Here is how that question has played out so far.</p>
+  <div class="cards">
+    <article class="card">
+      <svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect y="70" width="300" height="50" fill="var(--pink2)"/><path d="M0 70h120l12 12 12-12h156" fill="none" stroke="var(--violet)" stroke-width="3"/><path d="M95 52q37-22 74 0v18H95z" fill="var(--violet)" opacity=".55"/><g fill="#fff"><circle cx="112" cy="60" r="3"/><circle cx="128" cy="54" r="2.5"/><circle cx="146" cy="58" r="3"/><circle cx="158" cy="63" r="2"/><circle cx="136" cy="64" r="2"/></g><path d="M200 40c20 0 22-24 44-24s26 24 44 24" fill="none" stroke="var(--coral)" stroke-width="2.5" stroke-dasharray="5 5"/><circle cx="244" cy="16" r="6" fill="var(--coral)"/></svg>
+      <span data-i18n="c1.w" class="when">Stony Brook · 2025 – now</span>
+      <h3 data-i18n="c1.h">Smart bioadhesives</h3>
+      <p data-i18n="c1.p">Nano-bioadhesives that stop bleeding and help the gut heal, and how AI can help design them precisely. Also living scaffolds strong enough to rebuild load-bearing bone, cartilage and muscle.</p>
+    </article>
+    <article class="card">
+      <svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect y="62" width="300" height="58" fill="var(--pink2)"/><rect y="62" width="300" height="12" fill="var(--pink)"/><rect x="80" y="26" width="140" height="16" rx="6" fill="var(--violet)"/><g fill="var(--violet)"><path d="M92 42h12l-6 46z"/><path d="M122 42h12l-6 46z"/><path d="M152 42h12l-6 46z"/><path d="M182 42h12l-6 46z"/><path d="M206 42h10l-5 46z"/></g><g fill="var(--coral)"><circle cx="98" cy="96" r="3"/><circle cx="128" cy="99" r="3"/><circle cx="158" cy="95" r="3"/><circle cx="188" cy="98" r="3"/></g></svg>
+      <span data-i18n="c2.w" class="when">XJTU · 2023 – 2025</span>
+      <h3 data-i18n="c2.h">Painless sensing and wound repair</h3>
+      <p data-i18n="c2.p">Hollow microneedle patches that sample skin fluid for CRISPR-based detection, and magnetic nanomaterials with static magnetic fields that speed up the healing of chronic wounds.</p>
+    </article>
+    <article class="card">
+      <svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 70h90q60-56 120 0h90v50H0z" fill="var(--pink2)"/><path d="M0 70h90q60-56 120 0h90" fill="none" stroke="var(--violet)" stroke-width="3"/><g fill="none" stroke="var(--violet)" stroke-width="2" opacity=".6"><path d="M110 70q40-30 80 0"/><path d="M118 80q32-22 64 0"/><path d="M126 90q24-14 48 0"/></g><g fill="var(--violet)"><ellipse cx="60" cy="96" rx="12" ry="3.5"/><ellipse cx="240" cy="92" rx="12" ry="3.5"/><ellipse cx="150" cy="100" rx="12" ry="3.5"/></g><circle cx="232" cy="34" r="16" fill="var(--coral)"/><path d="M225 34h14M232 27v14" stroke="#fff" stroke-width="3"/></svg>
+      <span data-i18n="c3.w" class="when">XJTU · 2022 – 2025</span>
+      <h3 data-i18n="c3.h">Old drugs, new tricks for keloids</h3>
+      <p data-i18n="c3.p">Testing whether metformin, aspirin and cisplatin can stop keloid fibroblasts from overgrowing, from molecules to cells to animal models. I led this project.</p>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="papers"><div class="wrap">
+  <h2 data-i18n="p.h">Selected papers</h2>
+  <ol class="pubs" id="publist"></ol>
+  <p data-i18n="p.more" class="more">The complete, up-to-date list is on <a href="https://scholar.google.com/citations?user=C8WRCs4AAAAJ" target="_blank" rel="noopener">Google Scholar</a>, and the <a href="Menglu_Wu_CV.pdf" target="_blank" rel="noopener">CV</a> includes patents and work under review.</p>
+</div></section>
+
+<section class="band journey" id="journey"><div class="wrap">
+  <h2 data-i18n="j.h">The path so far</h2>
+  <div class="line">
+    <div class="stop"><span class="y">2017</span><span data-i18n="j1.w" class="w">Medical school</span><p data-i18n="j1.p">Starts the MBBS in Clinical Medicine at Xi’an Jiaotong University.</p></div>
+    <div class="stop"><span class="y">2019</span><span data-i18n="j2.w" class="w">First research project</span><p data-i18n="j2.p">Leads a study on antioxidants and visual function at the School of Public Health.</p></div>
+    <div class="stop"><span class="y">2022</span><span data-i18n="j3.w" class="w">Plastic surgery</span><p data-i18n="j3.p">Master’s training and residency at the First Affiliated Hospital of XJTU.</p>
+      <ul class="prizes"><li data-i18n="aw.6">Xi’an Jiaotong University Freshman Scholarship</li></ul></div>
+    <div class="stop"><span class="y">2023</span><span data-i18n="j6.w" class="w">Healing chronic wounds</span><p data-i18n="j6.p">Starts work on magnetic nanomaterials and static magnetic fields for chronic wounds.</p>
+      <ul class="prizes"><li data-i18n="aw.3">Xi’an Jiaotong University Special Scholarship</li><li data-i18n="aw.4">Outstanding Trained Physician, First Affiliated Hospital of XJTU</li><li data-i18n="aw.5">Excellent Postgraduate Cadre, XJTU</li></ul></div>
+    <div class="stop"><span class="y">2024</span><span data-i18n="j7.w" class="w">Microneedle sensing</span><p data-i18n="j7.p">Starts a CRISPR-Cas13a and microneedle project to detect aging-related lncRNA in skin.</p>
+      <ul class="prizes"><li data-i18n="aw.1">Xi’an Jiaotong University Special Scholarship</li><li data-i18n="aw.2">Excellent Graduate Student, XJTU</li></ul></div>
+    <div class="stop"><span class="y">2025</span><span data-i18n="j4.w" class="w">Stony Brook</span><p data-i18n="j4.p">Joins the Zhu Lab as a Ph.D. student and research assistant in Biomedical Engineering.</p></div>
+    <div class="stop now"><span class="y">2026</span><span data-i18n="j5.w" class="w">Publishing and teaching</span><p data-i18n="j5.p">A first-author review in ACS Nano, and a first semester as a teaching assistant for BME 100.</p></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap grid">
+  <div>
+    <h2 data-i18n="c.h">Say hello</h2>
+    <p data-i18n="c.p">I’m always happy to talk about wound healing, biomaterials, or the jump from medicine to engineering.</p>
+    <div class="links">
+      <a class="btn solid" href="mailto:menglu.wu@stonybrook.edu">menglu.wu@stonybrook.edu</a>
+      <a data-i18n="c.cv" class="btn" href="Menglu_Wu_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+      <a class="btn" data-linkedin href="#" target="_blank" rel="noopener" hidden>LinkedIn</a>
+    </div>
+  </div>
+  <address>
+    Department of Biomedical Engineering<br>
+    Bioengineering Building<br>
+    Stony Brook University<br>
+    Stony Brook, NY 11794-5281
+  </address>
+</div></section>
+
+<footer>© <span id="yr">2026</span> <span data-i18n="nm.ft">Menglu Wu</span></footer>
+
+<script>
+{
+  // ---- Edit here -------------------------------------------------------------
+  const LINKEDIN = "https://www.linkedin.com/in/menglu-wu-867060348/"; // paste her LinkedIn URL, e.g. "https://www.linkedin.com/in/xxxx"
+  const PUBS = [
+    {y:2026,t:"Nano-bioadhesives for gastrointestinal hemostasis and healing: integrating artificial intelligence for precision design and application",a:"<b>Wu M</b>, Xing X, Ling X, Zhou J, Xing M, Zhu D",j:"ACS Nano",d:"10.1021/acsnano.6c13279",tag:"First author"},
+    {y:2025,t:"Strong living scaffolds for load-bearing musculoskeletal tissue regeneration",a:"Chen N, <b>Wu M</b>, Williams R, Yan J, Zhou J, Zhu D, Ding Y",j:"Materials Today Bio",d:"10.1016/j.mtbio.2025.102571"},
+    {y:2026,t:"Static magnetic field accelerates wound healing by activating the PI3K/AKT/mTOR signaling pathway",a:"Zhong S, Bai Z, Wu J, <b>Wu M</b>, Zhang RJ, Lai R, Zheng X, Shu M, Du H",j:"Current Medicinal Chemistry",d:"10.2174/0109298673379670250703084615"},
+    {y:2026,t:"Aspirin inhibits the proliferation and induces apoptosis of keloid fibroblasts",a:"<b>Wu M</b>, Zhong S, Lai R, Wu J, He L, Diao J, et al.",j:"Chinese Journal of Aesthetic Medicine",tag:"First author"},
+    {y:2025,t:"Influence and mechanisms of metformin on the proliferation and apoptosis of human keloid fibroblasts",a:"<b>Wu M</b>, Wang R, Zheng X, Wu J, He L, Diao J, Shu M, Du H",j:"Chinese Journal of Burns and Wounds",tag:"First author"},
+    {y:2025,t:"CD147 inhibition reduced fibronectin expression in TGF-β1-induced keloid fibroblasts by targeting Smad2 signaling pathway",a:"Diao JS, Du HC, Wu J, Han XN, <b>Wu ML</b>, Lai RG, Rahman MA, Shu MG",j:"Burns",d:"10.1016/j.burns.2025.107472"},
+    {y:2023,t:"LncRNA DANCR enhances angiogenesis to promote melanoma progression via sponging miR-5194",a:"Jia J, Zhu X, Xue K, Huang Y, <b>Wu M</b>, Yang Y, Liu W, Zhang H, He L, Sun H",j:"Journal of Cancer",d:"10.7150/jca.81723"},
+    {y:2019,t:"PCA-based GRS analysis enhances the effectiveness for genetic correlation detection",a:"Zhao Y, Ning Y, Zhang F, … <b>Wu M</b>, … Deng HW",j:"Briefings in Bioinformatics",d:"10.1093/bib/bby075"}
+  ];
+  // ----------------------------------------------------------------------------
+
+  if (LINKEDIN) document.querySelectorAll("[data-linkedin]").forEach(a => { a.href = LINKEDIN; a.hidden = false; });
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  // ---- Chinese text (English stays in the HTML) -------------------------------
+  const ZH = {
+    "nm.nav": "乌梦璐", "nm.h1": '乌梦璐<span class="alt">Menglu Wu</span>', "nm.ft": "乌梦璐 Menglu Wu",
+    "nav.about": "关于我", "nav.research": "研究", "nav.papers": "论文", "nav.journey": "经历", "nav.contact": "联系", "nav.cv": "简历",
+    "hero.role": "医生 · 石溪大学生物医学工程博士生",
+    "hero.lead": "我是整形外科医生出身，在临床上治疗过很多伤口和瘢痕。现在，我在实验室里研发帮助组织自我修复的材料。",
+    "hero.cv": "下载简历", "hero.email": "邮件联系",
+    "a.h": "从临床走进实验室",
+    "a.p1": "我在西安交通大学读完临床医学本科，之后继续攻读整形外科硕士，并在西安交通大学第一附属医院接受住院医师规范化培训。看到迟迟不愈合的慢性创面、不断生长的瘢痕疙瘩，我开始思考：愈合为什么会出问题？我们能在皮肤上用些什么来解决它？",
+    "a.p2": '现在我是石溪大学生物医学工程系 <a href="https://www.donghuizhu.com/" target="_blank" rel="noopener">Zhu Lab</a> 的博士生，导师是 Donghui Zhu 教授。我研究用于组织修复的生物粘合剂和生物材料，也喜欢把临床上遇到的问题带进工程研究。',
+    "f.1k": "现在", "f.1v": "石溪大学生物医学工程系博士生、研究助理",
+    "f.6k": "教学", "f.6v": "BME 100《生物医学工程导论》课程助教",
+    "f.2k": "之前", "f.2v": "西安交通大学整形外科硕士、住院医师",
+    "f.3k": "学位", "f.3v": "西安交通大学临床医学本科（MBBS，相当于美国 M.D.）",
+    "f.4k": "资格", "f.4v": "中华人民共和国执业医师资格；整形外科住院医师规范化培训合格证书",
+    "r.h": "我的研究",
+    "r.intro": "我的课题都围绕同一个问题：怎样帮助受损的组织更好地愈合？下面是这个问题一路走来的样子。",
+    "c1.w": "石溪大学 · 2025 – 至今", "c1.h": "智能生物粘合剂",
+    "c1.p": "研究能止血、促进消化道愈合的纳米生物粘合剂，以及如何借助人工智能精准设计它们；也参与研究强度足以重建承重骨、软骨和肌肉的“活体支架”。",
+    "c2.w": "西安交大 · 2023 – 2025", "c2.h": "无痛检测与创面修复",
+    "c2.p": "用空心微针贴片无痛提取皮肤组织液，结合 CRISPR 技术进行检测；用磁性纳米材料配合静磁场，加速慢性创面愈合。",
+    "c3.w": "西安交大 · 2022 – 2025", "c3.h": "老药新用治疗瘢痕疙瘩",
+    "c3.p": "从分子、细胞到动物模型，研究二甲双胍、阿司匹林和顺铂能否抑制瘢痕疙瘩成纤维细胞的过度增殖。这个课题由我负责。",
+    "p.h": "代表性论文",
+    "p.more": '完整、最新的论文列表见 <a href="https://scholar.google.com/citations?user=C8WRCs4AAAAJ" target="_blank" rel="noopener">Google Scholar</a>；<a href="Menglu_Wu_CV.pdf" target="_blank" rel="noopener">简历</a>中还列有专利和在审文章。',
+    "aw.1": "西安交通大学特等奖学金", "aw.2": "西安交通大学优秀研究生",
+    "aw.3": "西安交通大学特等奖学金", "aw.4": "西安交通大学第一附属医院优秀规培医师", "aw.5": "西安交通大学优秀研究生干部",
+    "aw.6": "西安交通大学新生奖学金",
+    "j.h": "一路走来",
+    "j1.w": "医学院", "j1.p": "进入西安交通大学，攻读临床医学本科。",
+    "j2.w": "第一个科研课题", "j2.p": "在公共卫生学院负责一项关于抗氧化剂与视觉功能的研究。",
+    "j3.w": "整形外科", "j3.p": "在西安交通大学第一附属医院攻读硕士，并接受住院医师培训。",
+    "j6.w": "慢性创面修复", "j6.p": "开始研究磁性纳米材料联合静磁场促进慢性创面愈合。",
+    "j7.w": "微针检测", "j7.p": "开始 CRISPR-Cas13a 结合微针的课题，用于检测皮肤中与衰老相关的 lncRNA。",
+    "j4.w": "石溪大学", "j4.p": "加入 Zhu Lab，攻读生物医学工程博士并担任研究助理。",
+    "j5.w": "发表与教学", "j5.p": "在 ACS Nano 发表第一作者综述，并开始担任 BME 100 课程助教。",
+    "c.h": "打个招呼", "c.p": "欢迎和我聊创面愈合、生物材料，或者从医学转向工程的经历。", "c.cv": "简历（PDF）"
+  };
+  const UI = {
+    en: {first: "First author", read: "Read →", btn: "中文", btnLabel: "切换到中文",
+      fig: ["Microneedles sample skin fluid", "A bioadhesive seals the wound", "Keloid: scar tissue that keeps growing"], figShort: ["Microneedles", "Bioadhesive", "Keloid"],
+      figAria: "Illustrated cross-section of skin showing a microneedle patch, a wound sealed by a bioadhesive patch, and a raised keloid scar"},
+    zh: {first: "第一作者", read: "阅读 →", btn: "EN", btnLabel: "Switch to English",
+      fig: ["微针提取皮肤组织液", "生物粘合剂封闭伤口", "瘢痕疙瘩：不断生长的瘢痕"], figShort: ["微针", "生物粘合剂", "瘢痕疙瘩"],
+      figAria: "皮肤横截面插图：微针贴片、被生物粘合剂封闭的伤口，以及隆起的瘢痕疙瘩"}
+  };
+  const i18nEls = [...document.querySelectorAll("[data-i18n]")];
+  const EN = {};
+  i18nEls.forEach(e => { EN[e.dataset.i18n] = e.innerHTML; });
+  let lang = "en";
+  // a saved choice wins; otherwise follow the browser language
+  let saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  if (saved === "zh" || saved === "en") lang = saved;
+  else if ((navigator.language || "").toLowerCase().startsWith("zh")) lang = "zh";
+
+  const renderPubs = () => {
+    document.getElementById("publist").innerHTML = [...PUBS].sort((a, b) => b.y - a.y).map(p => `
+    <li class="pub"><span class="yr">${p.y}</span>
+      <div><p class="t">${p.t}${p.tag ? `<span class="tag">${UI[lang].first}</span>` : ""}</p>
+      <p class="a">${p.a}. <span class="j">${p.j}</span></p></div>
+      ${p.d ? `<a class="go" href="https://doi.org/${p.d}" target="_blank" rel="noopener">${UI[lang].read}</a>` : "<span></span>"}
+    </li>`).join("");
+  };
+
+  // ---- The skin cross-section, drawn at real pixel size ----------------------
+  const box = document.getElementById("skin");
+  let seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const draw = () => {
+    const W = box.clientWidth, H = box.clientHeight;
+    if (!W) return;
+    seed = 7;
+    const narrow = W < 560;
+    const surf = H * 0.42, epi = H * 0.15, derm = H * 0.36;
+    const xs = [0.17, 0.5, 0.83].map(f => f * W);
+    const k = Math.min(1, W / 900);
+    // skin surface with a keloid bulge on the right and a wound notch in the middle
+    const yAt = x => {
+      const kel = Math.exp(-(((x - xs[2]) / (90 * k + 30)) ** 2)) * H * 0.2;
+      return surf - kel + Math.sin(x / 38) * 3;
+    };
+    let top = "", base = "";
+    for (let x = 0; x <= W; x += 6) {
+      top += `${x ? "L" : "M"}${x},${yAt(x).toFixed(1)}`;
+      base += `L${W - x},${(yAt(W - x) + epi + Math.sin((W - x) / 22) * 4).toFixed(1)}`;
+    }
+    const gap = 26 * k + 10;
+    let s = `<defs><linearGradient id="gel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--violet)" stop-opacity=".75"/><stop offset="1" stop-color="var(--violet)" stop-opacity=".35"/></linearGradient>
+      <clipPath id="cut"><rect x="${xs[1] - gap}" y="${surf - 20}" width="${gap * 2}" height="${epi + 40}"/></clipPath></defs>`;
+    // hypodermis: fat cells
+    s += `<rect x="0" y="${surf + epi + derm}" width="${W}" height="${H}" fill="var(--pink)"/>`;
+    for (let i = 0; i < W / 26; i++) { const r = 14 + rnd() * 10; s += `<circle cx="${(rnd() * W).toFixed(0)}" cy="${(surf + epi + derm + 10 + rnd() * (H - surf - epi - derm)).toFixed(0)}" r="${r.toFixed(0)}" fill="var(--bg)" stroke="var(--pink2)" stroke-width="1.5" opacity=".9"/>`; }
+    // dermis
+    s += `<rect x="0" y="${surf}" width="${W}" height="${epi + derm}" fill="var(--pink2)" opacity=".55"/>`;
+    // collagen waves, denser and swirled under the keloid
+    for (let i = 0; i < 9; i++) {
+      const y0 = surf + epi + 8 + i * derm / 9;
+      let d = "";
+      for (let x = 0; x <= W; x += 10) d += `${x ? "L" : "M"}${x},${(y0 + Math.sin(x / 30 + i) * 4 - Math.exp(-(((x - xs[2]) / (80 * k + 30)) ** 2)) * H * 0.12 * (1 - i / 9)).toFixed(1)}`;
+      s += `<path d="${d}" fill="none" stroke="var(--pink2)" stroke-width="2"/>`;
+    }
+    // fibroblasts: spindle cells with violet nuclei, crowded in the keloid
+    for (let i = 0; i < W / 14; i++) {
+      const crowd = rnd() < 0.35;
+      const x = crowd ? xs[2] + (rnd() - 0.5) * 200 * k : rnd() * W;
+      const y = surf + epi + 6 + rnd() * (derm - 10) - (crowd ? H * 0.08 : 0);
+      const a = (rnd() - 0.5) * 30;
+      s += `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${a.toFixed(0)})"><ellipse rx="11" ry="3" fill="var(--pink2)"/><ellipse rx="4" ry="2.2" fill="var(--violet)"/></g>`;
+    }
+    // blood vessels in cross-section
+    for (let i = 0; i < Math.max(3, W / 220); i++) {
+      const x = (i + 0.3 + rnd() * 0.4) * W / Math.max(3, W / 220), y = surf + epi + derm * (0.55 + rnd() * 0.3);
+      s += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="10" fill="var(--coral)" opacity=".85"/><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="5" fill="var(--bg)" opacity=".8"/>`;
+    }
+    // epidermis band with stacked cells
+    s += `<path d="${top}${base}Z" fill="var(--pink)" stroke="var(--violet)" stroke-width="2"/>`;
+    for (let x = 4; x < W; x += 12) {
+      for (let r = 0; r < 3; r++) {
+        const y = yAt(x) + 4 + r * epi / 3.2;
+        if (Math.abs(x - xs[1]) < gap) continue;
+        s += `<circle cx="${(x + (r % 2) * 6).toFixed(0)}" cy="${y.toFixed(1)}" r="2.2" fill="var(--violet)" opacity="${0.75 - r * 0.15}"/>`;
+      }
+    }
+    // the wound: a notch cut through the epidermis
+    s += `<path d="M${xs[1] - gap},${surf - 6} L${xs[1] - gap * 0.4},${surf + epi + 8} L${xs[1] + gap * 0.4},${surf + epi + 8} L${xs[1] + gap},${surf - 6}Z" fill="var(--pink2)"/>`;
+    // bioadhesive patch sealing it, with nanoparticles
+    const pw = gap * 3.2;
+    s += `<path d="M${xs[1] - pw},${surf - 4} Q${xs[1]},${surf - 44 * k - 14} ${xs[1] + pw},${surf - 4} L${xs[1] + gap},${surf - 4} L${xs[1] + gap * 0.4},${surf + epi + 6} L${xs[1] - gap * 0.4},${surf + epi + 6} L${xs[1] - gap},${surf - 4}Z" fill="url(#gel)"/>`;
+    for (let i = 0; i < 22; i++) s += `<circle cx="${(xs[1] + (rnd() - 0.5) * pw * 1.4).toFixed(0)}" cy="${(surf - 4 - rnd() * 22 * k).toFixed(0)}" r="${(1.5 + rnd() * 2).toFixed(1)}" fill="#fff" opacity=".9"/>`;
+    // microneedle patch on the left
+    const n = narrow ? 4 : 6, sp = 22 * k + 8, x0 = xs[0] - (n - 1) * sp / 2, ny = surf - 34;
+    s += `<rect x="${x0 - 16}" y="${ny - 16}" width="${(n - 1) * sp + 32}" height="16" rx="6" fill="var(--violet)"/>`;
+    for (let i = 0; i < n; i++) { const x = x0 + i * sp; s += `<path d="M${x - 6},${ny} L${x + 6},${ny} L${x},${surf + epi + 14}Z" fill="var(--violet)" opacity=".9"/><circle cx="${x}" cy="${surf + epi + 22}" r="3" fill="var(--coral)"/>`; }
+    // labels with short leaders
+    const lab = narrow ? UI[lang].figShort : UI[lang].fig;
+    const ly = 26;
+    const ys = [ny - 16, surf - 44 * k - 18, yAt(xs[2]) - 6];
+    lab.forEach((t, i) => {
+      const anchor = i === 0 ? "start" : i === 2 ? "end" : "middle";
+      const lx = i === 0 ? Math.max(12, xs[0] - 60) : i === 2 ? Math.min(W - 12, xs[2] + 60) : xs[1];
+      s += `<line x1="${xs[i]}" y1="${ly + 8}" x2="${xs[i]}" y2="${ys[i] - 4}" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="${xs[i]}" cy="${ys[i] - 4}" r="3" fill="var(--ink)"/>`;
+      s += `<text x="${lx}" y="${ly}" text-anchor="${anchor}">${t}</text>`;
+    });
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${s}</svg>`;
+  };
+  const skinObserver = new ResizeObserver(draw);
+  skinObserver.observe(box);
+
+  const langBtn = document.getElementById("lang");
+  const setLang = l => {
+    lang = l;
+    i18nEls.forEach(e => { const k = e.dataset.i18n; e.innerHTML = l === "zh" ? (ZH[k] ?? EN[k]) : EN[k]; });
+    document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
+    langBtn.textContent = UI[l].btn;
+    langBtn.setAttribute("aria-label", UI[l].btnLabel);
+    box.setAttribute("aria-label", UI[l].figAria);
+    document.title = l === "zh" ? "乌梦璐 Menglu Wu" : "Menglu Wu";
+    renderPubs();
+    draw();
+    try { localStorage.setItem("lang", l); } catch (e) {}
+  };
+  langBtn.addEventListener("click", () => setLang(lang === "zh" ? "en" : "zh"));
+  setLang(lang);
+}
+</script>
+</body>
+</html>
